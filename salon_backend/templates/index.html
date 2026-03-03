@@ -62,31 +62,139 @@
     </div>
   </section>
 
-  <!-- ✅ MORE SERVICES (FULL PROFESSIONAL LIST) -->
+  <!-- ✅ SERVICES with FILTER + PRICES -->
   <section id="services" class="section">
     <h2 class="title">Our Services</h2>
 
-    <div class="grid">
-      <div class="card"><h3>Hair Cut</h3><p>Kids / Men / Women styling.</p></div>
-      <div class="card"><h3>Hair Spa</h3><p>Damage repair + smooth finish.</p></div>
-      <div class="card"><h3>Hair Coloring</h3><p>Global, Highlights, Root touch-up.</p></div>
-      <div class="card"><h3>Keratin / Smoothening</h3><p>Frizz control + silky hair.</p></div>
-
-      <div class="card"><h3>Facial</h3><p>Glow, Anti-tan, Hydration.</p></div>
-      <div class="card"><h3>Cleanup</h3><p>Deep cleanse + blackhead removal.</p></div>
-      <div class="card"><h3>Detan</h3><p>Face/hand/leg tan removal.</p></div>
-      <div class="card"><h3>Threading</h3><p>Eyebrow shaping + upper lip.</p></div>
-
-      <div class="card"><h3>Waxing</h3><p>Full arms, legs, underarms.</p></div>
-      <div class="card"><h3>Manicure</h3><p>Nail care + polish.</p></div>
-      <div class="card"><h3>Pedicure</h3><p>Foot spa + tan removal.</p></div>
-      <div class="card"><h3>Body Massage</h3><p>Relaxation + stress relief.</p></div>
-
-      <div class="card"><h3>Party Makeup</h3><p>HD makeup + hairdo.</p></div>
-      <div class="card"><h3>Bridal Makeup</h3><p>Trial + final look packages.</p></div>
-      <div class="card"><h3>Mehendi</h3><p>Simple to heavy bridal designs.</p></div>
-      <div class="card"><h3>Packages</h3><p>Monthly offers & combo deals.</p></div>
+    <div class="filters">
+      <button class="chipBtn active" data-filter="all">All</button>
+      <button class="chipBtn" data-filter="hair">Hair</button>
+      <button class="chipBtn" data-filter="skin">Skin</button>
+      <button class="chipBtn" data-filter="nails">Nails</button>
+      <button class="chipBtn" data-filter="makeup">Makeup</button>
+      <button class="chipBtn" data-filter="relax">Relax</button>
     </div>
+
+    <div class="grid" id="servicesGrid">
+      <!-- Hair -->
+      <div class="card serviceCard" data-category="hair">
+        <div class="cardTop">
+          <h3>Hair Cut</h3><span class="price">₹199+</span>
+        </div>
+        <p>Kids / Men / Women styling.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="hair">
+        <div class="cardTop">
+          <h3>Hair Spa</h3><span class="price">₹499+</span>
+        </div>
+        <p>Damage repair + smooth finish.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="hair">
+        <div class="cardTop">
+          <h3>Hair Coloring</h3><span class="price">₹799+</span>
+        </div>
+        <p>Global, Highlights, Root touch-up.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="hair">
+        <div class="cardTop">
+          <h3>Keratin / Smoothening</h3><span class="price">₹2999+</span>
+        </div>
+        <p>Frizz control + silky hair.</p>
+      </div>
+
+      <!-- Skin -->
+      <div class="card serviceCard" data-category="skin">
+        <div class="cardTop">
+          <h3>Facial</h3><span class="price">₹699+</span>
+        </div>
+        <p>Glow, Anti-tan, Hydration.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="skin">
+        <div class="cardTop">
+          <h3>Cleanup</h3><span class="price">₹399+</span>
+        </div>
+        <p>Deep cleanse + blackhead removal.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="skin">
+        <div class="cardTop">
+          <h3>Detan</h3><span class="price">₹299+</span>
+        </div>
+        <p>Face/hand/leg tan removal.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="skin">
+        <div class="cardTop">
+          <h3>Threading</h3><span class="price">₹49+</span>
+        </div>
+        <p>Eyebrow shaping + upper lip.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="skin">
+        <div class="cardTop">
+          <h3>Waxing</h3><span class="price">₹199+</span>
+        </div>
+        <p>Full arms, legs, underarms.</p>
+      </div>
+
+      <!-- Nails -->
+      <div class="card serviceCard" data-category="nails">
+        <div class="cardTop">
+          <h3>Manicure</h3><span class="price">₹299+</span>
+        </div>
+        <p>Nail care + polish.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="nails">
+        <div class="cardTop">
+          <h3>Pedicure</h3><span class="price">₹399+</span>
+        </div>
+        <p>Foot spa + tan removal.</p>
+      </div>
+
+      <!-- Relax -->
+      <div class="card serviceCard" data-category="relax">
+        <div class="cardTop">
+          <h3>Body Massage</h3><span class="price">₹799+</span>
+        </div>
+        <p>Relaxation + stress relief.</p>
+      </div>
+
+      <!-- Makeup -->
+      <div class="card serviceCard" data-category="makeup">
+        <div class="cardTop">
+          <h3>Party Makeup</h3><span class="price">₹999+</span>
+        </div>
+        <p>HD makeup + hairdo.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="makeup">
+        <div class="cardTop">
+          <h3>Bridal Makeup</h3><span class="price">₹6999+</span>
+        </div>
+        <p>Trial + final look packages.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="makeup">
+        <div class="cardTop">
+          <h3>Mehendi</h3><span class="price">₹499+</span>
+        </div>
+        <p>Simple to heavy bridal designs.</p>
+      </div>
+
+      <div class="card serviceCard" data-category="makeup">
+        <div class="cardTop">
+          <h3>Packages</h3><span class="price">₹999+</span>
+        </div>
+        <p>Monthly offers & combo deals.</p>
+      </div>
+    </div>
+
+    <p class="priceNote">* Prices are starting ranges (may vary by hair length / skin type).</p>
   </section>
 
   <section id="offers" class="section alt">
@@ -113,7 +221,6 @@
       </div>
 
       <div class="row">
-        <!-- ✅ UPDATED SERVICE DROPDOWN -->
         <select id="service" required>
           <option value="">Select Service</option>
           <option>Hair Cut</option>

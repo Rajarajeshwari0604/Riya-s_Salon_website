@@ -32,7 +32,7 @@ body{color:#eef0ff;min-height:100vh;overflow-x:hidden;background:#070818}
 
 .links{display:flex;gap:16px;flex-wrap:wrap}
 .links a{
-  color:#e9ecff;text-decoration:none;font-weight:700;
+  color:#e9ecff;text-decoration:none;font-weight:800;
   padding:8px 10px;border-radius:999px;opacity:.92;
   transition:background .2s ease, transform .2s ease
 }
@@ -63,7 +63,7 @@ body{color:#eef0ff;min-height:100vh;overflow-x:hidden;background:#070818}
 
 .btn{
   padding:12px 18px;border-radius:999px;border:1px solid rgba(255,255,255,.2);
-  color:#fff;text-decoration:none;font-weight:800;cursor:pointer;
+  color:#fff;text-decoration:none;font-weight:900;cursor:pointer;
   background:rgba(255,255,255,.06);backdrop-filter:blur(10px);
   transition:transform .2s ease, filter .2s ease, background .2s ease;
 }
@@ -101,6 +101,22 @@ body{color:#eef0ff;min-height:100vh;overflow-x:hidden;background:#070818}
 }
 .title{font-size:28px;margin-bottom:16px;text-align:center}
 
+/* ✅ Filters */
+.filters{
+  display:flex;gap:10px;flex-wrap:wrap;
+  justify-content:center;margin:10px 0 18px;
+}
+.chipBtn{
+  border:1px solid rgba(255,255,255,.14);
+  background:rgba(255,255,255,.06);
+  color:#fff;font-weight:900;
+  padding:10px 14px;border-radius:999px;
+  cursor:pointer;backdrop-filter:blur(10px);
+  transition:transform .18s ease, background .18s ease, border-color .18s ease;
+}
+.chipBtn:hover{transform:translateY(-2px);background:rgba(255,77,166,.14);border-color:rgba(255,77,166,.35)}
+.chipBtn.active{background:linear-gradient(90deg,#ff4da6,#6b5bff);border-color:transparent}
+
 /* Cards */
 .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
 .card{
@@ -108,10 +124,25 @@ body{color:#eef0ff;min-height:100vh;overflow-x:hidden;background:#070818}
   border:1px solid rgba(255,255,255,.10);
   border-radius:18px;padding:18px;
   backdrop-filter:blur(12px);
-  transition:transform .25s ease, box-shadow .25s ease;
+  transition:transform .25s ease, box-shadow .25s ease, opacity .2s ease;
 }
 .card:hover{transform:translateY(-8px);box-shadow:0 18px 50px rgba(0,0,0,.30)}
 .card p{opacity:.86}
+
+/* Price badge */
+.cardTop{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:6px}
+.price{
+  font-size:12px;font-weight:1000;
+  padding:7px 10px;border-radius:999px;
+  background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.12);
+}
+.priceNote{text-align:center;opacity:.82;font-size:12px;margin-top:14px}
+
+/* Filter hide animation */
+.hideCard{
+  display:none;
+}
 
 /* Offer */
 .offer{
@@ -141,7 +172,7 @@ input,select{
   border:1px solid rgba(255,255,255,.12);
   background:rgba(255,255,255,.06);
   backdrop-filter:blur(12px);
-  font-weight:800
+  font-weight:900
 }
 .notice.success{border-color:rgba(88,255,170,.35)}
 .notice.warn{border-color:rgba(255,206,88,.35)}
@@ -149,11 +180,11 @@ input,select{
 .notice.info{border-color:rgba(88,170,255,.35)}
 
 .suggestBox{max-width:760px;margin:14px auto 0}
-.suggestTitle{font-weight:900;margin-bottom:8px}
+.suggestTitle{font-weight:1000;margin-bottom:8px}
 .suggestBtns{display:flex;gap:10px;flex-wrap:wrap}
 .suggestBtn{
   border:none;border-radius:999px;padding:10px 12px;cursor:pointer;
-  background:rgba(255,255,255,.08);color:#fff;font-weight:900;
+  background:rgba(255,255,255,.08);color:#fff;font-weight:1000;
   border:1px solid rgba(255,255,255,.12)
 }
 .suggestBtn:hover{background:rgba(255,77,166,.18);border-color:rgba(255,77,166,.35)}

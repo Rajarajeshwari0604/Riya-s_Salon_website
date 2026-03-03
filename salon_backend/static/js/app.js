@@ -23,6 +23,25 @@ function scrollToBooking(){
   
   toTop.addEventListener("click", () => window.scrollTo({top: 0, behavior: "smooth"}));
   
+  /* ✅ FILTER LOGIC */
+  const filterBtns = document.querySelectorAll(".chipBtn");
+  const serviceCards = document.querySelectorAll(".serviceCard");
+  
+  filterBtns.forEach(btn => {
+    btn.addEventListener("click", () => {
+      filterBtns.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+  
+      const filter = btn.dataset.filter;
+  
+      serviceCards.forEach(card => {
+        const cat = card.dataset.category;
+        const show = (filter === "all" || filter === cat);
+        card.classList.toggle("hideCard", !show);
+      });
+    });
+  });
+  
   /* Booking with slot blocking + notifications */
   const form = document.getElementById("bookForm");
   const notice = document.getElementById("notice");
@@ -67,7 +86,6 @@ function scrollToBooking(){
       <td>${b.date}</td>
       <td>${b.time}</td>
     `;
-    // add top
     ordersBody.prepend(tr);
   }
   
@@ -96,7 +114,6 @@ function scrollToBooking(){
       const data = await res.json();
   
       if (!res.ok){
-        // slot conflict
         if (res.status === 409){
           showNotice("warn", data.message || "Slot already booked. Choose another.");
           renderSuggestions(data.suggestions, payload.date);
