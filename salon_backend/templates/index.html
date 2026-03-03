@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Riya's Salon</title>
+
+  {% load static %}
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+  <div class="bg-orbs">
+    <span class="orb o1"></span>
+    <span class="orb o2"></span>
+    <span class="orb o3"></span>
+  </div>
+
+  <header class="nav" id="nav">
+    <div class="brand">
+      <span class="logo">💇‍♀️</span>
+      <div>
+        <h1>Riya's Salon</h1>
+        <p>Glow • Style • Confidence</p>
+      </div>
+    </div>
+
+    <nav class="links">
+      <a class="navlink" href="#services">Services</a>
+      <a class="navlink" href="#offers">Offers</a>
+      <a class="navlink" href="#booking">Booking</a>
+      <a class="navlink" href="#orders">Orders</a>
+      <a class="navlink" href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <button class="toTop" id="toTop" title="Back to top">⬆</button>
+
+  <section class="hero" id="top">
+    <div class="hero-text">
+      <h2>Look Beautiful, Feel Confident <span class="spark">✨</span></h2>
+      <p>Premium salon services for Hair, Skin & Bridal. Book your slot in seconds.</p>
+      <div class="btn-row">
+        <a class="btn primary" href="#booking">Book Now</a>
+        <a class="btn outline" href="#services">View Services</a>
+      </div>
+
+      <div class="chips">
+        <span>✅ Instant Confirmation</span>
+        <span>✅ Slot Blocking</span>
+        <span>✅ Orders List</span>
+      </div>
+    </div>
+
+    <div class="hero-card">
+      <h3>Today’s Highlight 🔥</h3>
+      <ul>
+        <li>Hair Spa + Styling</li>
+        <li>Facial Glow Pack</li>
+        <li>Bridal Makeup Trial</li>
+      </ul>
+      <p class="small">*Limited slots available</p>
+    </div>
+  </section>
+
+  <!-- ✅ MORE SERVICES (FULL PROFESSIONAL LIST) -->
+  <section id="services" class="section">
+    <h2 class="title">Our Services</h2>
+
+    <div class="grid">
+      <div class="card"><h3>Hair Cut</h3><p>Kids / Men / Women styling.</p></div>
+      <div class="card"><h3>Hair Spa</h3><p>Damage repair + smooth finish.</p></div>
+      <div class="card"><h3>Hair Coloring</h3><p>Global, Highlights, Root touch-up.</p></div>
+      <div class="card"><h3>Keratin / Smoothening</h3><p>Frizz control + silky hair.</p></div>
+
+      <div class="card"><h3>Facial</h3><p>Glow, Anti-tan, Hydration.</p></div>
+      <div class="card"><h3>Cleanup</h3><p>Deep cleanse + blackhead removal.</p></div>
+      <div class="card"><h3>Detan</h3><p>Face/hand/leg tan removal.</p></div>
+      <div class="card"><h3>Threading</h3><p>Eyebrow shaping + upper lip.</p></div>
+
+      <div class="card"><h3>Waxing</h3><p>Full arms, legs, underarms.</p></div>
+      <div class="card"><h3>Manicure</h3><p>Nail care + polish.</p></div>
+      <div class="card"><h3>Pedicure</h3><p>Foot spa + tan removal.</p></div>
+      <div class="card"><h3>Body Massage</h3><p>Relaxation + stress relief.</p></div>
+
+      <div class="card"><h3>Party Makeup</h3><p>HD makeup + hairdo.</p></div>
+      <div class="card"><h3>Bridal Makeup</h3><p>Trial + final look packages.</p></div>
+      <div class="card"><h3>Mehendi</h3><p>Simple to heavy bridal designs.</p></div>
+      <div class="card"><h3>Packages</h3><p>Monthly offers & combo deals.</p></div>
+    </div>
+  </section>
+
+  <section id="offers" class="section alt">
+    <h2 class="title">Offers</h2>
+    <div class="offer">
+      <div>
+        <h3>🎉 Flat 20% OFF</h3>
+        <p>On Facial + Hair Spa Combo (This Week Only)</p>
+      </div>
+      <button class="btn primary" onclick="scrollToBooking()">Get Offer</button>
+    </div>
+  </section>
+
+  <section id="booking" class="section">
+    <h2 class="title">Booking</h2>
+
+    <div class="notice" id="notice"></div>
+
+    <form class="form" id="bookForm">
+      {% csrf_token %}
+      <div class="row">
+        <input id="name" type="text" placeholder="Your Name" required>
+        <input id="phone" type="tel" placeholder="Phone Number" required>
+      </div>
+
+      <div class="row">
+        <!-- ✅ UPDATED SERVICE DROPDOWN -->
+        <select id="service" required>
+          <option value="">Select Service</option>
+          <option>Hair Cut</option>
+          <option>Hair Spa</option>
+          <option>Hair Coloring</option>
+          <option>Keratin / Smoothening</option>
+          <option>Facial</option>
+          <option>Cleanup</option>
+          <option>Detan</option>
+          <option>Threading</option>
+          <option>Waxing</option>
+          <option>Manicure</option>
+          <option>Pedicure</option>
+          <option>Body Massage</option>
+          <option>Party Makeup</option>
+          <option>Bridal Makeup</option>
+          <option>Mehendi</option>
+          <option>Packages</option>
+        </select>
+
+        <input id="date" type="date" required>
+      </div>
+
+      <div class="row">
+        <select id="time" required>
+          <option value="">Select Time</option>
+          {% for s in slots %}
+            <option value="{{s}}">{{s}}</option>
+          {% endfor %}
+        </select>
+        <div class="hint">Slots: 09:00 to 20:00 (30-min gap)</div>
+      </div>
+
+      <button class="btn primary full" type="submit">Confirm Booking</button>
+    </form>
+
+    <div class="suggestBox" id="suggestBox"></div>
+  </section>
+
+  <section id="orders" class="section alt">
+    <h2 class="title">Recent Orders</h2>
+
+    <div class="tableWrap">
+      <table class="orders">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Phone</th>
+            <th>Service</th>
+            <th>Date</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="ordersBody">
+          {% for b in bookings %}
+          <tr>
+            <td>{{ b.name }}</td>
+            <td>{{ b.phone }}</td>
+            <td>{{ b.service }}</td>
+            <td>{{ b.date }}</td>
+            <td>{{ b.time|time:"H:i" }}</td>
+          </tr>
+          {% empty %}
+          <tr><td colspan="5">No bookings yet.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="contact" class="section">
+    <h2 class="title">Contact</h2>
+    <div class="contact">
+        <p><b>📍 Address:</b> 2/84, west street, E.Keeranur, Tittagudi(tk), Cuddalore(dt).</p>
+        <p><b>📞 Phone:</b> +91 7639505345</p>
+        <p><b>🕒 Timing:</b> 9:00 AM – 8:00 PM</p>
+      </div>
+    <footer class="footer">© 2026 Riya’s Salon • Designed by You 💙</footer>
+  </section>
+
+  <script>
+    window.CSRF_TOKEN = document.querySelector('[name=csrfmiddlewaretoken]').value;
+  </script>
+  <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>
